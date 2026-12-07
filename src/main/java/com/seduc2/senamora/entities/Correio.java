@@ -35,7 +35,6 @@ public class Correio {
         this.usuarioAutor = usuarioAutor;
     }
 
-
     public Correio(Long id, String campusSenai, String localTag, String mensagem, String apelidoAutor, int curtidas, LocalDateTime dataEnvio, Usuario usuarioAutor) {
         this.id = id;
         this.campusSenai = campusSenai;
