@@ -1,5 +1,5 @@
-# Etapa 1: Build da aplicação com Maven (Java 21)
-FROM eclipse-temurin:21-jdk-alpine AS build
+# Etapa 1: Build da aplicação com Maven (Java 25)
+FROM eclipse-temurin:25-jdk AS build
 WORKDIR /app
 
 COPY .mvn/ .mvn
@@ -10,8 +10,8 @@ RUN ./mvnw dependency:go-offline
 COPY src ./src
 RUN ./mvnw clean package -DskipTests
 
-# Etapa 2: Imagem final leve para rodar o projeto
-FROM eclipse-temurin:21-jre-alpine
+# Etapa 2: Imagem final leve apenas para rodar o projeto
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
