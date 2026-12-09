@@ -31,4 +31,9 @@ public class InteracaoController {
     public void desfazerInteracao(@PathVariable Long id) {
         service.desfazerSwipeOuMatch(id);
     }
+
+    @GetMapping("/likes-recebidos/{usuarioId}")
+    public List<Interacao> listarLikesRecebidos(@PathVariable Long usuarioId) {
+        return service.listarLikesRecebidos(usuarioId);
+    }
 }
