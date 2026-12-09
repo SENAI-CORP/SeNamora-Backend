@@ -14,4 +14,5 @@ public interface InteracaoRepository extends JpaRepository<Interacao, Long> {
             Long origemId, Long destinoId, List<TipoInteracao> tipos);
 
     List<Interacao> findByUsuarioOrigemIdAndDeuMatchTrue(Long usuarioId);
+    List<Interacao> findByUsuarioDestinoIdAndDeuMatchFalseAndTipoNot(Long usuarioDestinoId, TipoInteracao tipo);
 }
