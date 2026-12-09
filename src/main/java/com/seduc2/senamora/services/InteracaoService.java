@@ -47,4 +47,12 @@ public class InteracaoService {
     public void desfazerSwipeOuMatch(Long interacaoId) {
         repository.deleteById(interacaoId);
     }
+
+    public List<Interacao> listarLikesRecebidos(Long usuarioId) {
+        return repository.findAll().stream()
+                .filter(i -> i.getUsuarioDestino().getId().equals(usuarioId)
+                        && !i.isDeuMatch()
+                        && (i.getTipo() == TipoInteracao.LIKE || i.getTipo() == TipoInteracao.SUPERLIKE))
+                .toList();
+    }
 }
